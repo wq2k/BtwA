@@ -1,41 +1,41 @@
-# Building the Interpreter
+# بناء المفسّر
 
-This is the only documentation file that discusses the **C** language and implementation details of the btwA interpreter. The btwA language itself is defined independently of C in the [Specification](02-spec.md).
+هذا الملف هو الوحيد في التوثيق الذي يتحدث عن لغة **C** وعن تفاصيل تنفيذ المفسّر. لغة btwA نفسها معرّفة في [المواصفات](02-spec.md) بشكل مستقل تمامًا عن C.
 
-## Requirements
+## المتطلبات
 
-- A C compiler supporting the **C99** standard (such as `cc`, `gcc`, or `clang`; on Windows, MSVC or MinGW-w64 can be used). The `Makefile` uses `cc` by default, and another compiler can be selected with `make CC=clang`.
-- On Linux and macOS: the `make` tool.
-- On Windows 10/11: `build.bat` with MSVC (`cl`) or MinGW-w64 (`gcc` or `clang`) is enough; `make` is not required. The test script uses PowerShell, which is already included in Windows 10/11.
-- No external libraries are required; only the C standard library is used.
+- مترجم C يدعم المعيار **C99** (مثل `cc` أو `gcc` أو `clang`، وعلى Windows يمكن استخدام MSVC أو MinGW-w64). يستخدم `Makefile` الأمر `cc` افتراضيًا، ويمكن اختيار مترجم آخر مثل `make CC=clang`.
+- على Linux وmacOS: أداة `make`.
+- على Windows 10/11: يكفي `build.bat` مع MSVC (`cl`) أو MinGW-w64 (`gcc` أو `clang`)، دون الحاجة إلى `make`. سكربت الاختبارات يستخدم PowerShell الموجود أصلًا في Windows 10/11.
+- لا توجد مكتبات خارجية؛ يُستخدم فقط ما توفره مكتبة C القياسية.
 
-### Setting up tools by platform
+### تجهيز الأدوات حسب النظام
 
-| Platform | Suggested tools |
+| النظام | الأدوات المقترحة |
 |---|---|
 | Debian / Ubuntu | `sudo apt install build-essential` |
 | Fedora / RHEL | `sudo dnf install gcc make binutils` |
 | Arch Linux | `sudo pacman -S base-devel` |
 | Alpine Linux | `sudo apk add build-base` |
 | macOS | `xcode-select --install` |
-| Windows 10/11 (MSVC) | Install Visual Studio Build Tools with the Desktop development with C++ workload, then open x64 Native Tools Command Prompt for VS |
-| Windows 10/11 (MinGW) | Install MSYS2 and MinGW-w64, and add `gcc` and `strip` to `PATH` |
+| Windows 10/11 (MSVC) | تثبيت Visual Studio Build Tools مع workload باسم Desktop development with C++، ثم فتح x64 Native Tools Command Prompt for VS |
+| Windows 10/11 (MinGW) | تثبيت MSYS2 وMinGW-w64، وإضافة `gcc` و`strip` إلى `PATH` |
 
-## Build commands
+## أوامر البناء
 
-### Linux and macOS
+### Linux وmacOS
 
-From the project root:
+من المجلد الرئيسي للمشروع:
 
 ```sh
-make          # build the btwa executable
-make test     # run all tests
-make clean    # remove the executable and object files
+make          # يبني الملف التنفيذي btwa
+make test     # يشغّل كل الاختبارات
+make clean    # يحذف الملف التنفيذي وملفات الكائنات
 ```
 
 ### Windows 10/11
 
-From Command Prompt at the project root:
+من Command Prompt في المجلد الرئيسي للمشروع:
 
 ```bat
 build.bat
@@ -43,81 +43,77 @@ build.bat test
 build.bat clean
 ```
 
-`build.bat` looks for `cl`, then `gcc`, then `clang` in that order, builds `btwa.exe`, and stops with a clear message if none of them is found. `build.bat test` builds and then runs the tests, and `build.bat clean` removes `btwa.exe` and object files.
+يبحث `build.bat` عن `cl` ثم `gcc` ثم `clang` بهذا الترتيب، ويبني `btwa.exe`، ويتوقف برسالة واضحة إن لم يجد أيًا منها. الأمر `build.bat test` يبني ثم يشغّل الاختبارات، و`build.bat clean` يحذف `btwa.exe` وملفات الكائنات.
 
-After building:
+بعد البناء:
 
 ```bat
 .\btwa.exe examples\btwa\hello_world.btwa
 ```
 
-GNU make can also be used on Windows through MSYS2 or MinGW; in that case the `Makefile` builds `btwa.exe`, and `make test` runs `tests/run_tests.ps1` automatically.
+يمكن أيضًا استخدام GNU make على Windows عبر MSYS2 أو MinGW؛ عندها يبني `Makefile` الملف `btwa.exe`، ويشغّل `make test` سكربت `tests/run_tests.ps1` تلقائيًا.
 
-### Compiler options
+### خيارات الترجمة
 
-The options used with `cc`, `gcc`, and `clang` (in the `Makefile` and `build.bat`) are:
+الخيارات المستخدمة مع `cc` و`gcc` و`clang` (في `Makefile` و`build.bat`) هي:
 
 ```text
 -std=c99 -Wall -Wextra -Os
 ```
 
-Then `strip` is run on the executable where available. For MSVC, the following is used:
+ثم يُنفَّذ `strip` على الملف التنفيذي حيث يتوفر. أما MSVC فيُستخدم معه:
 
 ```text
 /W4 /O1 /MT /D_CRT_SECURE_NO_WARNINGS
 ```
 
-The `/MT` option links the C runtime library statically into `btwa.exe` so the executable works on Windows 10/11 without installing extra packages. Linking on Linux and macOS is dynamic with the system library (there is no `-static` option), while MinGW links with the standard system libraries on Windows.
+الخيار `/MT` يضمّن مكتبة التشغيل القياسية داخل `btwa.exe` ليعمل الملف على Windows 10/11 دون تثبيت حزم إضافية. الربط على Linux وmacOS ديناميكي مع مكتبة النظام (لا يوجد خيار `-static`)، بينما MinGW يربط مع مكتبات النظام القياسية في Windows.
 
-The goal is to keep both the executable size and the total project file size below 500 KB, treating that as a **maximum**, not a target to approach.
+الهدف أن يبقى حجم الملف التنفيذي وحجم ملفات المشروع كلٌّ منهما أقل من 500 كيلوبايت، مع اعتبار ذلك **حدًا أعلى** لا هدفًا يجب الاقتراب منه.
 
-## Source files and each file's responsibility
+## ملفات المصدر ومسؤولية كل ملف
 
-| File | Responsibility |
+| الملف | المسؤولية |
 |---|---|
-| `src/main.c` | Reads command-line arguments and verifies that exactly one file path is given, then calls the program loader and runner and returns the appropriate exit code. It contains no language logic. On Windows it also sets `stdin`, `stdout`, and `stderr` to binary mode before any output or error message. |
-| `src/program.h` and `src/program.c` | Open the file and read it completely with `fread`, keeping only the eight symbols while recording the line and column of each command. Then they check bracket balance using a stack and build a jump table between each matching `[` and `]`. On error they print a message and return the appropriate error code. |
-| `src/vm.h` and `src/vm.c` | Run the program: a tape of 30,000 `unsigned char` cells, a pointer, and an execution loop with a `switch` over the eight commands. They also handle input and output. |
-| `src/errors.h` and `src/errors.c` | Define the exit codes (`0`, `1`, `2`, and `3`) and functions that print error messages to standard error. |
-| `Makefile` | Defines the `all`, `test`, and `clean` targets and build rules for Linux, macOS, and MSYS2/MinGW. |
-| `build.bat` | Builds `btwa.exe` on Windows 10/11 using MSVC, MinGW-w64, or Clang, with `test` and `clean` commands. |
-| `tests/run_tests.sh` | Runs the test cases and compares outputs and exit codes on Linux, macOS, and MSYS2/Git Bash. |
-| `tests/run_tests.ps1` | Runs the same cases on Windows using built-in PowerShell. |
+| `src/main.c` | يقرأ وسائط سطر الأوامر ويتحقق من وجود مسار ملف واحد فقط، ثم يستدعي تحميل البرنامج وتشغيله، ويعيد رمز الخروج المناسب. لا يحتوي منطق اللغة. على Windows يضبط أيضًا `stdin` و`stdout` و`stderr` على الوضع الثنائي قبل أي إخراج. |
+| `src/program.h` و`src/program.c` | يفتحان الملف ويقرآنه كاملًا باستخدام `fread`، ويحتفظان فقط بالرموز الثمانية مع تسجيل السطر والعمود لكل أمر. ثم يفحصان توازن الأقواس باستخدام مكدّس (stack)، ويبنيان جدول القفز بين كل `[` و`]` متطابقين. عند وجود خطأ يطبعان الرسالة ويعيدان رمز الخطأ المناسب. |
+| `src/vm.h` و`src/vm.c` | يشغّلان البرنامج: شريط من 30,000 خلية من النوع `unsigned char`، ومؤشر، وحلقة تنفيذ فيها `switch` على الأوامر الثمانية. يتوليان أيضًا الإدخال والإخراج. |
+| `src/errors.h` و`src/errors.c` | تعريف رموز الخروج (`0` و`1` و`2` و`3`) ودوال طباعة رسائل الخطأ إلى المخرج القياسي للخطأ. |
+| `Makefile` | تعريف أهداف `all` و`test` و`clean` وقواعد البناء على Linux وmacOS وMSYS2/MinGW. |
+| `build.bat` | بناء `btwa.exe` على Windows 10/11 باستخدام MSVC أو MinGW-w64 أو Clang، مع أوامر `test` و`clean`. |
+| `tests/run_tests.sh` | تشغيل حالات الاختبار ومقارنة المخرجات ورموز الخروج على Linux وmacOS وMSYS2/Git Bash. |
+| `tests/run_tests.ps1` | تشغيل الحالات نفسها على Windows باستخدام PowerShell المدمج. |
 
-Comments in the C files are written in English, as is this documentation.
+التعليقات داخل ملفات C مكتوبة بالإنجليزية، بينما هذا التوثيق مكتوب بالعربية.
 
-## How the interpreter works
+## خطوات عمل المفسّر
 
-1. **Read the file:** the file is opened in binary mode (`"rb"`) and all of its contents are read with `fread`.
-2. **Filter commands:** the interpreter walks the file contents character by character. If a character is one of the eight symbols, it is added to the command array along with its line and column numbers. Other characters are ignored. Counting starts at 1, and every character other than a line break increases the column.
-3. **Check brackets and build the jump table:** it makes one pass over the commands. At `[`, its position is pushed onto the stack; at `]`, the most recent `[` is popped and the two positions are linked in the jump table. If a `]` appears without a `[`, or a `[` is left without a `]`, a message including the line and column is printed and the program returns exit code `2` without executing any command.
-4. **Execute:** the execution loop starts at the first command. Each command changes the current cell, the pointer, or the execution position according to the language rules.
-5. **Clean up:** all allocated memory is freed, and the appropriate exit code is returned.
+1. **قراءة الملف:** يُفتح الملف بالنمط الثنائي `"rb"` وتُقرأ كل محتوياته باستخدام `fread`.
+2. **تصفية الأوامر:** يمر المفسّر على محتويات الملف محرفًا بمحرف. إذا كان المحرف أحد الرموز الثمانية، يُضاف إلى مصفوفة الأوامر مع تدوين رقم السطر ورقم العمود. المحارف الأخرى تُتجاهل. يبدأ العدّ من 1، وكل محرف غير انتقال السطر يزيد العمود.
+3. **فحص الأقواس وبناء جدول القفز:** يمر على الأوامر مرة واحدة. عند `[` يُدفع موضعه إلى المكدّس، وعند `]` يُسحب آخر `[` ويُربط الموضعان في جدول القفز. إذا وُجد `]` بلا `[`، أو بقي `[` بلا `]`، تُطبع رسالة تتضمن السطر والعمود ويعيد البرنامج رمز الخروج `2` دون تنفيذ أي أمر.
+4. **التنفيذ:** تبدأ حلقة التنفيذ من الأمر الأول. كل أمر يعدّل الخلية الحالية أو المؤشر أو موضع التنفيذ حسب قواعد اللغة.
+5. **التنظيف:** تُحرَّر كل الذاكرة المحجوزة، ويُعاد رمز الخروج المناسب.
 
-## Sensitive implementation details
+## تفاصيل حساسة في التنفيذ
 
-- **Cell wrapping:** cells are of type `unsigned char`, so incrementing 255 gives 0 and decrementing 0 gives 255 according to the C standard, with no undefined behavior.
-- **End of input:** the value returned by `getchar()` at end of input is `EOF` (value -1 in C), but the interpreter converts it to 0 before storing it in the cell, applying the btwA rule. The user never sees the `EOF` value.
-- **Tape boundaries:** before every `>` or `<`, the pointer is checked explicitly. Trying to move before cell 0 or after cell 29,999 produces a runtime error with exit code `3`, and the command is not left to memory behavior.
-- **Loop jumps:** at `[` with cell value 0, the execution position moves to just after the matching `]`. At `]` with a nonzero cell value, it returns to the matching `[`. The jump table makes these jumps direct.
-- **Input and output:** `.` writes a byte through `putchar`, and `,` reads a byte through `getchar`. `fflush(stdout)` is called before every read and at the end of execution (including the pointer-error path) so earlier output appears.
-- **Windows:** at the start of `main`, `_setmode` is called on `stdin`, `stdout`, and `stderr` to switch them to `_O_BINARY` before any error message or execution. This prevents newline translation to CRLF, so written and read bytes and error messages (including usage, file, and bracket errors) match Linux and macOS even when output is redirected.
-- **Exit codes:** `0` success, `1` usage or file-read error (or out of memory), `2` bracket error, `3` runtime error.
+- **التفاف الخلايا:** الخلايا من النوع `unsigned char`، فزيادة 255 تصبح 0 ونقصان 0 يصبح 255 وفق المعيار C، من دون سلوك غير معرّف.
+- **نهاية الدخل:** القيمة التي يعيدها `getchar()` عند نهاية الدخل هي `EOF` (وقيمتها -1 في C)، لكن المفسّر يحوّلها إلى 0 قبل تخزينها في الخلية، تطبيقًا لقاعدة btwA. المستخدم لا يرى قيمة `EOF` أبدًا.
+- **حدود الشريط:** قبل كل `>` أو `<` يُفحص المؤشر صراحةً. محاولة الانتقال قبل الخلية 0 أو بعد الخلية 29999 تُنتج خطأ تشغيل برمز الخروج `3`، ولا يُترك الأمر لسلوك الذاكرة.
+- **قفز الحلقات:** عند `[` وقيمة الخلية 0 ينتقل موضع التنفيذ إلى ما بعد `]` المطابق. عند `]` وقيمة الخلية غير 0 يعود إلى `[` المطابق. جدول القفز يجعل هذه القفزات مباشرة.
+- **الإدخال والإخراج:** `.` يكتب البايت عبر `putchar`، و`,` يقرأ بايت عبر `getchar`. يُنفَّذ `fflush(stdout)` قبل كل قراءة وعند نهاية التشغيل (بما في ذلك مسار خطأ المؤشر) حتى تظهر المخرجات السابقة.
+- **Windows:** في بداية `main` تُستدعى `_setmode` على `stdin` و`stdout` و`stderr` لتحويلها إلى `_O_BINARY` قبل أي رسالة خطأ أو تنفيذ. هذا يمنع تحويل سطر جديد إلى زوج محرفي إرجاع السطر، فتبقى البايتات المكتوبة والمقروءة ورسائل الخطأ (بما فيها أخطاء الاستخدام والملف والأقواس) متطابقة مع Linux وmacOS حتى عند إعادة توجيه المخرجات.
+- **رموز الخروج:** `0` نجاح، `1` خطأ استخدام أو قراءة ملف (أو نفاد ذاكرة)، `2` خطأ أقواس، `3` خطأ تشغيل.
 
-## Tests
+## الاختبارات
 
-- On Linux, macOS, and MSYS2/Git Bash: `make test` or `./tests/run_tests.sh`; this uses `tests/run_tests.sh`.
-- On Windows: `build.bat test`; this uses `tests/run_tests.ps1` through PowerShell.
+- على Linux وmacOS وMSYS2/Git Bash: `make test` أو `./tests/run_tests.sh`، ويستخدم `tests/run_tests.sh`.
+- على Windows: `build.bat test`، ويستخدم `tests/run_tests.ps1` عبر PowerShell.
 
-Both scripts find every `.btwa` file in `tests/cases/`, run the interpreter on it, and then:
+كلا السكربتين يبحث عن كل ملف `.btwa` في `tests/cases/`، وينفّذ المفسّر عليه، ثم:
 
-- Compare standard output (stdout) with the `<name>.expected` file using an exact binary comparison.
-- Compare the exit code with the expected exit code, which is `0` by default or the value in `<name>.exit` if present.
-- If an input file `<name>.in` exists, pass it as standard input.
-- If a `<name>.stderr` file exists, compare the standard error message with it.
+- يقارن المخرج القياسي (stdout) بالملف `<الاسم>.expected` مقارنة ثنائية دقيقة.
+- يقارن رمز الخروج برمز الخروج المتوقع، وهو `0` افتراضيًا أو القيمة الموجودة في `<الاسم>.exit` إن وُجد.
+- إن وُجد ملف دخل `<الاسم>.in` يُمرَّر كدخل قياسي.
+- إن وُجد ملف `<الاسم>.stderr` تُقارن رسالة الخطأ القياسية به.
 
-They also check usage and file-read error cases (exit code `1`). The tests verify language behavior: outputs and exit codes, not internal code details.
-
-## Extended BFX interpreter
-
-The extended language, BFX, has its own Python interpreter and documentation. See [extended/README.md](../extended/README.md) for usage and [extended/SPEC.md](../extended/SPEC.md) for the full specification.
+كما يفحصان حالات خطأ الاستخدام وقراءة الملف (رمز الخروج `1`). الاختبارات تتحقق من سلوك اللغة: المخرجات ورموز الخروج، لا من تفاصيل الشيفرة الداخلية.

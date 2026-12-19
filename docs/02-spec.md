@@ -1,58 +1,58 @@
-# btwA Language Specification
+# مواصفات لغة btwA
 
-## Overview
+## نظرة عامة
 
-btwA is a scripting programming language with the file extension `.btwa`. It consists of **only eight symbols**, and every other character is treated as a comment and ignored during execution. The language has no variables, functions, numbers or text literals in code, no data types, and no extra commands.
+btwA لغة برمجة نصية امتداد ملفاتها `.btwa`. تتكوّن من **ثمانية رموز فقط**، وأي محرف آخر يُعتبر تعليقًا ويُتجاهل عند التنفيذ. لا توجد في اللغة متغيّرات، ولا دوال، ولا أرقام أو نصوص مكتوبة داخل الكود، ولا أنواع بيانات، ولا أوامر إضافية.
 
-btwA runs on a **tape** of cells, a **pointer** that selects the current cell, and an **execution position** that walks through the commands symbol by symbol. The word "pointer" here means the current cell's position on the tape, not a machine memory address.
+تعمل btwA على **شريط** من الخلايا، و**مؤشر** يحدد الخلية الحالية، و**موضع تنفيذ** يمر على الأوامر رمزًا بعد رمز. كلمة «المؤشر» هنا تعني موضع الخلية الحالية على الشريط، وليست عنوانًا في ذاكرة الجهاز.
 
-## Important warning about comments
+## تحذير مهم حول التعليقات
 
-Any character that is not one of the eight symbols is ignored. However, **command symbols inside comments still execute**, because the language has no concept of a "comment"; it simply ignores other characters.
+أي محرف ليس واحدًا من الرموز الثمانية يُتجاهل. لكن **رموز الأوامر الموجودة داخل التعليقات تُنفَّذ أيضًا**، لأن اللغة لا تعرف شيئًا اسمه «تعليق»؛ هي فقط تتجاهل المحارف الأخرى.
 
-> **Do not use the symbols `. , + - < > [ ]` inside your comments.**
+> **لا تستخدم الرموز `. , + - < > [ ]` داخل تعليقاتك.**
 
-## The eight symbols
+## الرموز الثمانية
 
-| Symbol | Meaning | Example |
+| الرمز | المعنى | مثال |
 |:---:|---|---|
-| `>` | Move the pointer one cell to the right | `+++>++` — cell 0 becomes 3, then the pointer moves to cell 1 and its value becomes 2. |
-| `<` | Move the pointer one cell to the left | `+++>++<` — as above, then the pointer returns to cell 0; cells 0 and 1 have values 3 and 2. |
-| `+` | Add 1 to the current cell | `++++++++[>++++++++<-]>+.` — prints `A`. |
-| `-` | Subtract 1 from the current cell | `++++++++[>++++++++<-]>+.-.` — prints `A@`. |
-| `.` | Print the current cell as a character (one byte as-is) | `++++++++[>++++++++<-]>.` — prints `@`, because its value is 64. |
-| `,` | Read one character from input and store it in the current cell | `,.` — if the input is `A`, prints `A`. At end of input it stores 0. |
-| `[` | If the current cell is 0, jump execution to just after the matching `]` | `++++++[>++++++++<-]>.` — cell 0 is 6, so execution enters the loop; the final output is `0`. |
-| `]` | If the current cell is not 0, return execution to the matching `[` | `++++++[>++++++++<-]>.` — execution returns to `[` while cell 0 is nonzero, then exits after the rounds finish and prints `0`. |
+| `>` | ينقل المؤشر خلية واحدة إلى اليمين | `+++>++` — تصبح الخلية 0 تساوي 3، ثم ينتقل المؤشر إلى الخلية 1 وتصبح قيمتها 2. |
+| `<` | ينقل المؤشر خلية واحدة إلى اليسار | `+++>++<` — كما في السابق، ثم يعود المؤشر إلى الخلية 0؛ قيمتا الخليتين 0 و1 هما 3 و2. |
+| `+` | يزيد قيمة الخلية الحالية بمقدار 1 | `++++++++[>++++++++<-]>+.` — يطبع `A`. |
+| `-` | ينقص قيمة الخلية الحالية بمقدار 1 | `++++++++[>++++++++<-]>+.-.` — يطبع `A@`. |
+| `.` | يطبع قيمة الخلية الحالية كمحرف (بايت واحد كما هو) | `++++++++[>++++++++<-]>.` — يطبع `@`، لأن قيمتها 64. |
+| `,` | يقرأ محرفًا واحدًا من الدخل ويخزّنه في الخلية الحالية | `,.` — إن كان الدخل `A` يطبع `A`. عند نهاية الدخل يخزّن 0. |
+| `[` | إذا كانت الخلية الحالية تساوي 0، يقفز التنفيذ إلى ما بعد `]` المطابق | `++++++[>++++++++<-]>.` — الخلية 0 تساوي 6، لذلك يدخل التنفيذ إلى الحلقة، والنتيجة في النهاية `0`. |
+| `]` | إذا كانت الخلية الحالية لا تساوي 0، يعود التنفيذ إلى `[` المطابق | `++++++[>++++++++<-]>.` — يعود التنفيذ إلى `[` ما دامت الخلية 0 غير صفرية، ثم يخرج بعد اكتمال الدورات ويطبع `0`. |
 
-The output in the examples does not add a newline by itself; `.` prints only the value in the cell.
+المخرجات في الأمثلة لا تضيف سطرًا جديدًا من تلقاء نفسها؛ `.` يطبع القيمة الموجودة في الخلية فقط.
 
-## Loops
+## الحلقات
 
-Together, `[` and `]` form a loop similar to `while`:
+`[` و`]` معًا يصنعان حلقة تشبه `while`:
 
-1. When `[` is reached, the current cell is checked. If it is 0, everything between the brackets is skipped and execution continues after `]`.
-2. If it is not 0, execution continues after `[`.
-3. When `]` is reached, the current cell is checked again. If it is not 0, execution returns to `[` and the round repeats. If it is 0, execution continues after `]`.
+1. عند الوصول إلى `[` تُفحص الخلية الحالية. إذا كانت 0، يُتخطّى كل ما بين القوسين ويُكمل التنفيذ بعد `]`.
+2. إذا كانت غير 0، يُنفَّذ ما بعد `[`.
+3. عند الوصول إلى `]` تُفحص الخلية الحالية مرة أخرى. إذا كانت غير 0، يعود التنفيذ إلى `[` وتُعاد الدورة. إذا كانت 0، يُكمل التنفيذ بعد `]`.
 
-Loops may be nested. An empty loop `[]` is skipped when the current cell is 0; when it is not 0, it runs forever because its value never changes.
+يمكن تداخل الحلقات. الحلقة الفارغة `[]` تتخطّى نفسها إذا كانت الخلية 0، أما إذا كانت غير 0 فستدور إلى الأبد لأن قيمتها لا تتغير.
 
-## Fixed decisions
+## القرارات الثابتة
 
-These decisions are part of the definition of the language, not details that may vary between implementations:
+هذه القرارات جزء من تعريف اللغة، وليست تفاصيل يمكن تغييرها من تنفيذ إلى آخر:
 
-1. **Tape:** 30,000 cells, all starting at 0. Cells are numbered from 0 to 29,999.
-2. **Cell value:** an integer from 0 to 255 with wrapping: `255 + 1` becomes 0, and `0 - 1` becomes 255. Reaching either end does not cause an error.
-3. **Starting pointer:** the pointer starts at cell 0.
-4. **End of input (EOF):** when `,` reaches end of input, it stores the value 0 in the current cell.
-5. **Moving off the tape:** if the pointer tries to move before cell 0 or after cell 29,999, a clear runtime error is printed and the program stops.
-6. **Bracket balance:** brackets must be balanced, and this is checked **before execution starts**. If they are not balanced, an error message with the line and column is printed and no command is executed. Numbering starts at 1, and every character other than a line break increases the column by 1.
-7. **Loop meaning:** `[ ]` is a loop that works like `while`: the cell is checked before every round, and loops may be nested.
-8. **Comments:** any character other than the eight symbols is ignored, but command symbols inside comments still execute. Do not write `. , + - < > [ ]` inside comments.
-9. **Exit codes:** 0 success, 1 usage or file-read error, 2 bracket error, 3 runtime error.
+1. **الشريط:** 30,000 خلية، جميعها تبدأ بالقيمة 0. الخلايا مرقّمة من 0 إلى 29999.
+2. **قيمة الخلية:** عدد صحيح من 0 إلى 255 مع التفاف: `255 + 1` تصبح 0، و`0 - 1` تصبح 255. لا يحدث خطأ عند بلوغ الطرفين.
+3. **بداية المؤشر:** يبدأ المؤشر عند الخلية 0.
+4. **نهاية الدخل (EOF):** عندما يصل الأمر `,` إلى نهاية الدخل، يخزّن القيمة 0 في الخلية الحالية.
+5. **الخروج عن الشريط:** إذا حاول المؤشر الانتقال قبل الخلية 0 أو بعد الخلية 29999، تحدث رسالة خطأ تشغيل واضحة ويتوقف البرنامج.
+6. **توازن الأقواس:** يجب أن تكون الأقواس متوازنة، ويُفحص ذلك **قبل بدء التنفيذ**. إذا لم تكن متوازنة، تظهر رسالة خطأ مع رقم السطر ورقم العمود، ولا يُنفَّذ أي أمر. يبدأ الترقيم من 1، وكل محرف غير محرف انتقال السطر يزيد رقم العمود بمقدار 1.
+7. **معنى الحلقة:** `[ ]` حلقة تعمل مثل `while`: تُفحص الخلية قبل كل دورة، ويمكن تداخل الحلقات.
+8. **التعليقات:** أي محرف آخر غير الرموز الثمانية يُتجاهل، لكن رموز الأوامر داخل التعليقات تُنفَّذ. لا تكتب `. , + - < > [ ]` داخل التعليقات.
+9. **رموز الخروج:** 0 نجاح، 1 خطأ في الاستخدام أو قراءة الملف، 2 خطأ في الأقواس، 3 خطأ أثناء التشغيل.
 
-## What the language does not contain
+## ما لا تحتويه اللغة
 
-The language is frozen at these eight symbols. There are no ready-made text-printing commands, no ready-made text input, no compound arithmetic operations, and no way to define variables or functions. Everything you can write is a sequence of the eight symbols, and any other characters are just comments that are ignored (subject to the warning above).
+اللغة مجمّدة عند هذه الرموز الثمانية. لا توجد أوامر طباعة نصية جاهزة، ولا إدخال نصي جاهز، ولا عمليات حسابية مركّبة، ولا إمكانية لتعريف متغيّرات أو دوال. كل ما يمكن كتابته هو تسلسل من الرموز الثمانية، وأي محارف أخرى مجرد تعليقات تُتجاهل (مع مراعاة التحذير أعلاه).
 
-The `.` command writes a byte as-is, and `,` reads a byte as-is. There are no escape characters, no automatic string terminators, and no arithmetic expressions inside the language.
+الأمر `.` يكتب البايت كما هو، والأمر `,` يقرأ البايت كما هو. لا توجد محارف هروب، ولا نهايات نصوص تلقائية، ولا تعبيرات حسابية داخل اللغة.

@@ -1,38 +1,38 @@
-# How Does btwA Work?
+# كيف تعمل btwA؟
 
-## Mental model: just three things
+## النموذج الذهني: ثلاثة أشياء فقط
 
-When running a btwA program, imagine three things:
+عند تشغيل برنامج btwA تخيّل ثلاثة أشياء:
 
-1. **Tape:** a long row of 30,000 cells. Every cell holds a value from 0 to 255, and all cells start at value 0.
-2. **Data Pointer:** a number that selects the current cell we are working on. It is not a machine memory address, just a position on the tape. The pointer starts at cell 0.
-3. **Execution Position:** our current place inside the code. It starts at the first command and advances one command at a time.
+1. **الشريط (Tape):** صف طويل من 30,000 خلية. كل خلية تحمل قيمة من 0 إلى 255، وجميع الخلايا تبدأ بالقيمة 0.
+2. **المؤشر (Data Pointer):** رقم يحدد الخلية الحالية التي نعمل عليها. هو ليس عنوانًا في ذاكرة الجهاز، بل مجرد موضع على الشريط. يبدأ المؤشر عند الخلية 0.
+3. **موضع التنفيذ (Execution Position):** مكاننا الحالي داخل الكود. يبدأ من أول أمر، ويتقدّم أمرًا بعد أمر.
 
-Before any command begins executing, only the eight commands are collected from the file and all other characters are ignored. Then the brackets are checked and jump positions between them are computed. After that, actual execution begins.
+قبل أن يبدأ أي أمر بالتنفيذ، تُجمع الأوامر الثمانية فقط من الملف، وتُتجاهل كل المحارف الأخرى. ثم تُفحص الأقواس وتُحسب مواضع القفز بينها. بعد ذلك يبدأ التنفيذ الفعلي.
 
-## Complete example: adding 2 + 3
+## مثال كامل: جمع 2 + 3
 
-The program:
+البرنامج:
 
 ```text
 ++>+++<[->+<]>>++++++[<++++++++>-]<.
 ```
 
-The idea:
+الفكرة:
 
-- Put the value 2 in cell 0.
-- Put the value 3 in cell 1.
-- The first loop `[->+<]` moves the value of cell 0 into cell 1, so cell 1 becomes 5.
-- The second loop `[<++++++++>-]` adds 48 to cell 1, making its value 53. The value 53 is the character code for `5` in ASCII.
-- `.` prints cell 1, so the result `5` appears.
+- نضع القيمة 2 في الخلية 0.
+- نضع القيمة 3 في الخلية 1.
+- الحلقة الأولى `[->+<]` تنقل قيمة الخلية 0 إلى الخلية 1، فتصبح الخلية 1 تساوي 5.
+- الحلقة الثانية `[<++++++++>-]` تضيف 48 إلى الخلية 1، فتصبح قيمتها 53. القيمة 53 هي رمز المحرف `5` في ترميز ASCII.
+- الأمر `.` يطبع الخلية 1، فتظهر النتيجة `5`.
 
-Cell 2 was used as a helper counter, and cell 0 returned to zero. Cells 3 through 29,999 stay 0 throughout the example.
+الخلية 2 استُخدمت كعدّاد مساعد، والخلية 0 عادت إلى الصفر. أما الخلايا من 3 إلى 29999 فتبقى 0 طوال المثال.
 
-The following table records the state **after each command executes**, moment by moment. The "Pointer" column is the current cell number, and "Output" is what has been printed up to that moment.
+الجدول التالي يسجّل الحالة **بعد تنفيذ كل أمر**، لحظة بلحظة. عمود «المؤشر» هو رقم الخلية الحالية، و«المخرجات» هو ما طُبع حتى تلك اللحظة.
 
-| Step | Command | Pointer | Cell 0 | Cell 1 | Cell 2 | Output |
+| الخطوة | الأمر | المؤشر | الخلية 0 | الخلية 1 | الخلية 2 | المخرجات |
 |---:|:---:|---:|---:|---:|---:|:---:|
-| 0 | — (before execution) | 0 | 0 | 0 | 0 | — |
+| 0 | — (قبل التنفيذ) | 0 | 0 | 0 | 0 | — |
 | 1 | `+` | 0 | 1 | 0 | 0 | — |
 | 2 | `+` | 0 | 2 | 0 | 0 | — |
 | 3 | `>` | 1 | 2 | 0 | 0 | — |
@@ -141,27 +141,27 @@ The following table records the state **after each command executes**, moment by
 | 106 | `<` | 1 | 0 | 53 | 0 | — |
 | 107 | `.` | 1 | 0 | 53 | 0 | 5 |
 
-After step 107, the program has printed `5` and finished. Notice how the cells move:
+بعد الخطوة 107 يكون البرنامج قد طبع `5` وانتهى. لاحظ كيف تتحرك الخلايا:
 
-- Steps 1–7 set up cell 0 with value 2 and cell 1 with value 3.
-- Steps 8–19 are the first loop: each round decrements cell 0 and increments cell 1, until cell 0 becomes zero. This moves the value 2 into cell 1, making it 5.
-- Steps 20–28 move the pointer to cell 2 and put the value 6 there.
-- Steps 29–105 are the second loop: each round adds 8 to cell 1 and decrements cell 2. It repeats 6 times, adding 48, and cell 1 becomes 53.
-- Steps 106–107 move the pointer to cell 1 and print its value, so `5` appears.
+- الخطوات 1–7 تجهّز الخلية 0 بالقيمة 2، والخلية 1 بالقيمة 3.
+- الخطوات 8–19 هي الحلقة الأولى: كل دورة تنقص الخلية 0 وتزيد الخلية 1، حتى تصبح الخلية 0 صفرًا. تنتقل بذلك القيمة 2 إلى الخلية 1، فتصبح 5.
+- الخطوات 20–28 تنقل المؤشر إلى الخلية 2 وتضع فيها القيمة 6.
+- الخطوات 29–105 هي الحلقة الثانية: في كل دورة تضيف 8 إلى الخلية 1، وتنقص الخلية 2. تتكرر 6 مرات، فتضيف 48، وتصبح الخلية 1 تساوي 53.
+- الخطوتان 106–107 تنقلان المؤشر إلى الخلية 1 وتطبعان قيمتها، فيظهر `5`.
 
-## How do loops jump?
+## كيف تقفز الحلقات؟
 
-The brackets `[` and `]` work together as a loop:
+القوسان `[` و`]` يعملان معًا كحلقة:
 
-- At `[`: if the current cell is 0, the execution position moves directly to the first command **after** the matching `]`. If it is not 0, execution moves to the first command inside the loop.
-- At `]`: if the current cell is not 0, the execution position returns to the matching `[`. If it is 0, execution continues to the command after `]`.
+- عند `[`: إذا كانت الخلية الحالية تساوي 0، ينتقل موضع التنفيذ مباشرة إلى أول أمر **بعد** `]` المطابق. وإذا كانت غير 0، ينتقل إلى أول أمر داخل الحلقة.
+- عند `]`: إذا كانت الخلية الحالية لا تساوي 0، يعود موضع التنفيذ إلى `[` المطابق. وإذا كانت تساوي 0، يكمل التنفيذ إلى الأمر الذي بعد `]`.
 
-In the previous table, step 13 (the `]` command) is followed directly by step 14 (the `[` command); this is because cell 0 was still 1, so execution returned to the start of the loop. After step 19 (also a `]` command), step 20 is `>`, because cell 0 had become 0, so execution left the loop.
+في الجدول السابق، بعد الخطوة 13 (الأمر `]`) تأتي الخطوة 14 (الأمر `[`) مباشرة؛ هذا لأن الخلية 0 كانت لا تزال تساوي 1، فعاد التنفيذ إلى بداية الحلقة. وبعد الخطوة 19 (الأمر `]` أيضًا) تأتي الخطوة 20 وهي `>`، لأن الخلية 0 أصبحت 0، فخرج التنفيذ من الحلقة.
 
-Loops may be nested: each `[` has its own matching `]`, and a pair may contain other complete pairs.
+يمكن تداخل الحلقات: كل `[` له `]` مطابق خاص به، ويمكن أن يحتوي الزوج على أزواج أخرى كاملة.
 
-## When are bracket positions computed?
+## متى تُحسب مواضع الأقواس؟
 
-Before any command executes, the interpreter walks the command list once and computes, for each `[`, the position of its matching `]`, and for each `]`, the position of its matching `[`. These positions are stored in a jump table.
+قبل تنفيذ أي أمر، يمرّ المفسّر على قائمة الأوامر مرة واحدة ويحسب لكل `[` موضع `]` المطابق، ولكل `]` موضع `[` المطابق. تُخزَّن هذه المواضع في جدول قفز.
 
-During execution the interpreter does not search for the matching bracket every time; it jumps directly to the position computed in advance. If the brackets are not balanced, the interpreter detects that at this early stage, prints the error message with the line and column, and does not execute any command in the program.
+أثناء التنفيذ لا يبحث المفسّر عن القوس المطابق في كل مرة؛ هو يقفز مباشرة إلى الموضع المحسوب مسبقًا. وإذا كانت الأقواس غير متوازنة، يكتشف المفسّر ذلك في هذه المرحلة المبكرة، ويطبع رسالة الخطأ مع رقم السطر والعمود، ولا ينفّذ أي أمر من البرنامج.

@@ -1,67 +1,67 @@
-# Fixed Decisions
+# القرارات الثابتة
 
-The original Brainfuck specification leaves some details open. btwA chose the following decisions, which are part of the definition of the language itself and not details that may vary between implementations. The reasons are summarized briefly to explain why each decision was made.
+المواصفة الأصلية لنموذج Brainfuck تترك بعض التفاصيل مفتوحة. اختارت btwA القرارات التالية، وهي جزء من تعريف اللغة نفسها وليست تفاصيل يمكن أن تختلف من تنفيذ إلى آخر. الأسباب مذكورة باختصار لتوضيح لماذا اختير كل قرار.
 
-## 1. Tape: 30,000 cells, all starting at zero
+## 1. الشريط: 30,000 خلية تبدأ كلها من الصفر
 
-The tape consists of 30,000 cells numbered from 0 to 29,999, and every cell starts at value 0. This number comes from the original Brainfuck implementation. It is large enough for educational and small programs, and small enough to stay clear.
+الشريط يتكوّن من 30,000 خلية مرقّمة من 0 إلى 29999، وكل خلية تبدأ بالقيمة 0. هذا الرقم مأخوذ من التنفيذ الأصلي لـ Brainfuck، وهو كبير بما يكفي للبرامج التعليمية والصغيرة، وصغير بما يكفي ليبقى واضحًا.
 
-## 2. Cell: from 0 to 255 with wrapping
+## 2. الخلية: من 0 إلى 255 مع التفاف
 
-Every cell holds a value from 0 to 255. When it goes past the upper limit it wraps to zero, and when it goes below zero it wraps to 255:
+كل خلية تحمل قيمة من 0 إلى 255. عند تجاوز الحد الأعلى نعود إلى الصفر، وعند النزول تحت الصفر نعود إلى 255:
 
-- `255 + 1` becomes `0`.
-- `0 - 1` becomes `255`.
+- `255 + 1` تصبح `0`.
+- `0 - 1` تصبح `255`.
 
-There is no stop and no error at either limit; value wrapping is intentional, normal behavior. This makes program behavior consistent everywhere.
+لا يوجد توقف ولا رسالة خطأ عند هذين الحدين؛ التفاف القيمة هو السلوك الطبيعي والمقصود. هذا يجعل سلوك البرامج ثابتًا في كل مكان.
 
-## 3. The pointer starts at cell 0
+## 3. المؤشر يبدأ عند الخلية 0
 
-At the start of any program, the pointer is at the first cell, cell number 0. The programmer does not need to write a command to initialize the pointer.
+في بداية أي برنامج يكون المؤشر عند الخلية الأولى، أي الخلية رقم 0. لا يحتاج المبرمج إلى كتابة أمر لتهيئة المؤشر.
 
-## 4. End of input means the value 0
+## 4. نهاية الدخل تعني القيمة 0
 
-When `,` reads and no bytes remain in the input, it stores 0 in the current cell. This is btwA's definition of end of input (EOF), and it is different from any internal value the operating system or interpreter might use. If the input actually contains the byte with value 0, the result is the same: 0 in the cell.
+عندما يقرأ الأمر `,` ولا يبقى في الدخل أي بايت، يخزّن القيمة 0 في الخلية الحالية. هذا هو تعريف btwA لنهاية الدخل (EOF)، وهو مختلف عن أي قيمة داخلية قد يستخدمها نظام التشغيل أو المفسّر. إذا احتوى الدخل فعلًا على البايت ذي القيمة 0، فستكون النتيجة نفسها: 0 في الخلية.
 
-## 5. Moving off the tape is a runtime error
+## 5. الخروج عن الشريط خطأ تشغيل
 
-If the pointer tries to move before cell 0 or after cell 29,999, the program stops immediately with a clear runtime error message that includes the command's location, and the exit code is 3.
+إذا حاول المؤشر الانتقال إلى قبل الخلية 0 أو إلى بعد الخلية 29999، يتوقف البرنامج فورًا مع رسالة خطأ تشغيل واضحة تتضمن موقع الأمر، ويكون رمز الخروج 3.
 
-This is a defined language error, not random memory behavior. If there was earlier output, it may already have appeared before the error.
+هذا خطأ محدَّد في اللغة، وليس تصرفًا عشوائيًا في الذاكرة. إذا كانت هناك مخرجات سابقة فقد تكون ظهرت بالفعل قبل ظهور الخطأ.
 
-## 6. Brackets are checked before execution
+## 6. الأقواس تُفحص قبل التنفيذ
 
-The brackets `[` and `]` must be balanced. Balance is checked before any command runs:
+يجب أن تكون الأقواس `[` و`]` متوازنة. يُفحص التوازن قبل تشغيل أي أمر:
 
-- A `]` without a preceding `[` is an error.
-- A `[` left without a following `]` is an error.
+- إذا وُجد `]` بلا `[` قبله، فهذا خطأ.
+- إذا بقي `[` بلا `]` بعده، فهذا خطأ.
 
-In both cases an error message gives the line and column, the exit code is 2, and no command in the program is executed at all. Line and column numbering starts at 1, and every character other than a line break increases the column by 1, even if the character is ignored.
+في الحالتين تظهر رسالة خطأ تحدد رقم السطر ورقم العمود، ويكون رمز الخروج 2، ولا يُنفَّذ أي أمر من البرنامج إطلاقًا. يبدأ ترقيم السطر والعمود من 1، وكل محرف غير انتقال السطر يزيد رقم العمود بمقدار 1 حتى لو كان محرفًا مُتجاهلًا.
 
-## 7. `[ ]` is a while loop
+## 7. `[ ]` حلقة من نوع while
 
-The loop checks the current cell before every round:
+الحلقة تفحص الخلية الحالية قبل كل دورة:
 
-- At `[`: if the cell is 0, the whole loop body is skipped.
-- At `]`: if the cell is not 0, execution returns to `[`.
+- عند `[`: إذا كانت الخلية 0، يُتخطّى جسم الحلقة كله.
+- عند `]`: إذا كانت الخلية غير 0، يعود التنفيذ إلى `[`.
 
-Therefore the loop may run zero or more times, and loops may be nested. An empty loop `[]` skips itself when the cell is 0, and runs forever when the cell is not 0.
+لذلك قد تُنفَّذ الحلقة صفر مرات أو أكثر، ويمكن تداخل الحلقات. الحلقة الفارغة `[]` تتخطّى نفسها إذا كانت الخلية 0، وتستمر إلى ما لا نهاية إذا كانت غير 0.
 
-## 8. Other characters are comments, but command symbols inside them execute
+## 8. المحارف الأخرى تعليقات، لكن رموز الأوامر داخلها تُنفَّذ
 
-Any character that is not one of the symbols `. , + - < > [ ]` is ignored during program execution. This allows notes between commands, but it is not a comment in the usual sense used by other languages.
+أي محرف ليس واحدًا من الرموز `. , + - < > [ ]` يُتجاهل عند تنفيذ البرنامج. هذا يسمح بكتابة ملاحظات بين الأوامر، لكنه ليس تعليقًا بالمعنى المعتاد في اللغات الأخرى.
 
-**Warning:** if you write any of the eight symbols inside a note, it is treated as a command and executed. Therefore do not use `. , + - < > [ ]` inside comments, no matter how innocent they seem, such as a period at the end of a sentence or an arrow in an explanation.
+**تحذير:** إذا كتبت أي رمز من الرموز الثمانية داخل ملاحظتك، فسيُعامل كأمر ويُنفَّذ. لذلك لا تستخدم `. , + - < > [ ]` داخل التعليقات، مهما بدت بريئة مثل نقطة في نهاية جملة أو سهم في شرح.
 
-## 9. Exit codes
+## 9. رموز الخروج
 
-| Code | Meaning |
+| الرمز | المعنى |
 |---:|---|
-| 0 | Success |
-| 1 | Usage error (such as passing no file or more than one file) or a file-read error |
-| 2 | Bracket balance error |
-| 3 | Runtime error (such as moving off the tape) |
+| 0 | نجاح |
+| 1 | خطأ في الاستخدام (مثل عدم تمرير ملف أو تمرير أكثر من ملف) أو خطأ في قراءة الملف |
+| 2 | خطأ في توازن الأقواس |
+| 3 | خطأ أثناء التشغيل (مثل الخروج عن حدود الشريط) |
 
-## General rule: the language is frozen
+## قاعدة عامة: اللغة مجمّدة
 
-No new commands are added to btwA, and the meanings of the eight commands are not changed. Any idea for extending the language belongs only in [Suggested ideas](ideas.md) and is not implemented.
+لا تُضاف أوامر جديدة إلى btwA، ولا تُغيَّر معاني الأوامر الثمانية. أي فكرة لتوسيع اللغة مكانها [الأفكار المقترحة](ideas.md) فقط، ولا تُطبَّق.

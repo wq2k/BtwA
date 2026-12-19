@@ -1,8 +1,8 @@
-# Examples: Python vs btwA
+# أمثلة: Python مقابل btwA
 
-Each example exists in two files: a btwA version in `examples/btwa/` and a Python version in `examples/python/`. The `.btwa` files contain code only, with no comments, because any command symbol inside a comment would execute. All the explanation is here.
+كل مثال موجود في ملفين: نسخة btwA في مجلد `examples/btwa/` ونسخة Python في مجلد `examples/python/`. ملفات `.btwa` تحتوي كودًا فقط، بلا تعليقات؛ لأن أي رمز أمر داخل تعليق سيُنفَّذ. الشرح كله هنا.
 
-> Reminder: `.` prints the value as-is and does not add a newline. Therefore some btwA outputs do not end with a newline, while Python's `print` adds one. We point this out in each example.
+> تذكير: `.` يطبع القيمة كما هي ولا يضيف سطرًا جديدًا. لذلك بعض مخرجات btwA لا تنتهي بسطر جديد، بينما `print` في Python تضيفه. نوضّح ذلك في كل مثال.
 
 ## 1. Hello World
 
@@ -18,15 +18,15 @@ print("Hello World!")
 ++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.
 ```
 
-**Output in both versions:**
+**الناتج في الحالتين:**
 
 ```text
 Hello World!
 ```
 
-This program builds the required character values in the tape cells (including the space and the exclamation mark), then prints them one after another, and finishes by printing the newline value. It repeatedly uses nested loops to build large numbers such as 72 and 101 without writing dozens of plus signs directly.
+هذا البرنامج يبني قيم المحارف المطلوبة في خلايا الشريط (بما فيها مسافة والفاصلة التعجبية)، ثم يطبعها واحدًا بعد الآخر، وينتهي بطباعة قيمة الانتقال إلى سطر جديد. يتكرر فيه نمط الحلقات المتداخلة لبناء الأرقام الكبيرة مثل 72 و101 دون كتابة عشرات الإشارات مباشرة.
 
-## 2. Print one character
+## 2. طباعة محرف واحد
 
 **Python:** [print_one_character.py](../examples/python/print_one_character.py)
 
@@ -40,14 +40,14 @@ print("A")
 ++++++++[>++++++++<-]>+.
 ```
 
-**Output:**
+**الناتج:**
 
-- btwA prints `A` only, with no newline.
-- Python prints `A` followed by a newline.
+- btwA يطبع `A` فقط، بلا سطر جديد.
+- Python تطبع `A` ثم سطرًا جديدًا.
 
-How does the btwA program work? We put 8 in cell 0, then the loop adds 8 to cell 1 on every round, so cell 1 reaches 64. Then we move to cell 1 and add 1, making the value 65, which is the character code for `A`. Finally, `.` prints it.
+كيف يعمل برنامج btwA؟ نضع 8 في الخلية 0، ثم الحلقة تضيف 8 إلى الخلية 1 في كل دورة، فتصل الخلية 1 إلى 64. بعدها ننتقل إلى الخلية 1 ونضيف 1، فتصبح القيمة 65، وهي رمز المحرف `A`. أخيرًا يطبعه الأمر `.`.
 
-## 3. Add 2 + 3
+## 3. جمع 2 + 3
 
 **Python:** [add_two_and_three.py](../examples/python/add_two_and_three.py)
 
@@ -63,23 +63,23 @@ print(a + b)
 ++>+++<[->+<]>>++++++[<++++++++>-]<.
 ```
 
-**Output:**
+**الناتج:**
 
-- btwA prints `5` only, with no newline.
-- Python prints `5` followed by a newline.
+- btwA يطبع `5` فقط، بلا سطر جديد.
+- Python تطبع `5` ثم سطرًا جديدًا.
 
-In btwA there are no variables and no built-in addition operation, so we store the two numbers in two cells:
+في btwA لا توجد متغيّرات ولا عملية جمع جاهزة، لذلك نخزّن العددين في خليتين:
 
-1. `++` puts 2 in cell 0.
-2. `>+++` moves to cell 1 and puts 3 there.
-3. `<` moves the pointer back to cell 0.
-4. `[->+<]` is a loop that decrements cell 0 and increments cell 1 on every round, until cell 0 is empty. This moves the value 2 into cell 1, making it 5.
-5. `>>++++++[<++++++++>-]<` builds the value 48 in cell 2 and adds it to cell 1, making it 53. The value 53 is the character code for `5`.
-6. `.` prints cell 1, so `5` appears.
+1. `++` تضع 2 في الخلية 0.
+2. `>+++` تنتقل إلى الخلية 1 وتضع فيها 3.
+3. `<` تعيد المؤشر إلى الخلية 0.
+4. `[->+<]` حلقة تنقص الخلية 0 وتزيد الخلية 1 في كل دورة، حتى تفرغ الخلية 0. بهذا تنتقل القيمة 2 إلى الخلية 1، فتصبح 5.
+5. `>>++++++[<++++++++>-]<` تبني القيمة 48 في الخلية 2 وتضيفها إلى الخلية 1، فتصبح 53. القيمة 53 هي رمز المحرف `5`.
+6. `.` تطبع الخلية 1، فيظهر `5`.
 
-The full step-by-step explanation with a value table is in [How btwA works](03-how-it-works.md).
+الشرح الكامل خطوة بخطوة مع جدول القيم موجود في [كيف تعمل btwA؟](03-how-it-works.md).
 
-## 4. Counter from 0 to 4
+## 4. عدّاد من 0 إلى 4
 
 **Python:** [counter.py](../examples/python/counter.py)
 
@@ -94,19 +94,19 @@ for i in range(5):
 ++++++[>++++++++<-]>>+++++[<.+>-]
 ```
 
-**Output in both versions (with no newline):**
+**الناتج في الحالتين (بلا سطر جديد):**
 
 ```text
 01234
 ```
 
-The idea:
+الفكرة:
 
-- `++++++[>++++++++<-]` puts 48 in cell 1, because 6 × 8 = 48, and 48 is the character code for `0`.
-- `>>+++++` puts 5 in cell 2, which is the number of rounds needed.
-- On every round, the loop `[<.+>-]` moves to cell 1 and prints its value, then increments it by 1, then returns to cell 2 and decrements it by 1. It repeats five times, printing `0`, then `1`, then `2`, then `3`, then `4`.
+- `++++++[>++++++++<-]` تضع 48 في الخلية 1؛ لأن 6 × 8 = 48، و48 هو رمز المحرف `0`.
+- `>>+++++` تضع 5 في الخلية 2؛ أي عدد الدورات المطلوبة.
+- الحلقة `[<.+>-]` في كل دورة تنتقل إلى الخلية 1 وتطبع قيمتها، ثم تزيدها بمقدار 1، ثم تعود إلى الخلية 2 وتنقصها بمقدار 1. تتكرر خمس مرات، فتظهر `0` ثم `1` ثم `2` ثم `3` ثم `4`.
 
-## 5. Echo input
+## 5. صدى الدخل (Echo)
 
 **Python:** [echo.py](../examples/python/echo.py)
 
@@ -121,31 +121,31 @@ sys.stdout.write(sys.stdin.read())
 ,[.,]
 ```
 
-If the input is, for example:
+إذا كان الدخل، مثلًا:
 
 ```text
 Hello, btwA!
 line 2
 ```
 
-then the output in both versions is the same text:
+فإن الناتج في الحالتين هو نفس النص:
 
 ```text
 Hello, btwA!
 line 2
 ```
 
-How does `,[.,]` work?
+كيف يعمل `,[.,]`؟
 
-1. `,` reads the first character and puts it in cell 0.
-2. `[` checks cell 0. If it is 0 (meaning the input is empty or has ended), the loop is skipped and the program ends.
-3. Inside the loop: `.` prints the current character, then `,` reads the next character, then `]` returns execution to `[` if the new value is not 0.
+1. `,` تقرأ أول محرف وتضعه في الخلية 0.
+2. `[` تفحص الخلية 0. إذا كانت 0 (أي إن الدخل فارغ أو انتهى)، تتخطى الحلقة وينتهي البرنامج.
+3. داخل الحلقة: `.` تطبع المحرف الحالي، ثم `,` تقرأ المحرف التالي، ثم `]` تعيد التنفيذ إلى `[` إذا كانت القيمة الجديدة لا تساوي 0.
 
-When the input ends, `,` stores 0, so the loop ends. Therefore the program works with input of any length. One subtle point: if the input contains the byte with value 0, echo stops there because the loop treats it as the end; the Python version, however, reads the whole text. This difference does not show up with normal text input.
+عندما ينتهي الدخل، تخزّن `,` القيمة 0، فتنتهي الحلقة. لذلك يعمل البرنامج مع أي طول من الدخل. ملاحظة دقيقة: إذا احتوى الدخل على البايت ذي القيمة 0، فسيتوقف الصدى عنده لأن الحلقة تعتبره نهاية؛ أما النسخة المكتوبة بـ Python فتقرأ النص كله. هذا الفرق لا يظهر في الدخل النصي العادي.
 
-## Running the examples
+## تشغيل الأمثلة
 
-From the project root:
+من المجلد الرئيسي للمشروع:
 
 ```sh
 ./btwa examples/btwa/hello_world.btwa
@@ -153,4 +153,4 @@ From the project root:
 echo "Hello, btwA!" | ./btwa examples/btwa/echo.btwa
 ```
 
-On Windows the executable is `btwa.exe`, and the corresponding commands are written in a form that suits your environment.
+على Windows يكون الملف التنفيذي `btwa.exe`، وتُكتب الأوامر المقابلة بصيغة تناسب بيئتك.

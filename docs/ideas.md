@@ -1,11 +1,11 @@
-# Suggested Ideas (Not Implemented)
+# أفكار مقترحة (غير منفَّذة)
 
-btwA is a **frozen** language. Everything on this page is only a suggestion for thought or for independent projects; none of it is implemented, and none of it will be added to the language. The presence of these ideas here does not change the specification or the eight commands.
+btwA لغة **مجمّدة**. كل ما في هذه الصفحة مجرد اقتراحات للتأمل أو لمشاريع مستقلة، ولم يُنفَّذ أي منها ولن يُضاف إلى اللغة. وجود هذه الأفكار هنا لا يغيّر المواصفات ولا الأوامر الثمانية.
 
-- **Real comments:** for example, a special marker that starts a comment running to the end of the line, so command symbols written inside notes are not executed. This would need a new rule, so it was not added.
-- **Alternative end-of-input policy:** allow choosing the value that `,` stores at end of input instead of the fixed 0. This would change the meaning of existing programs, so 0 remains the only rule.
-- **Adjustable tape:** an option to change the number of cells or make moving off either end wrap to the other end. Currently the size is fixed at 30,000 and leaving the tape is a runtime error.
-- **Educational trace mode:** show the tape, pointer, and execution position after every step to help beginners. It could be a separate tool, but it is not a command in the language.
-- **Step limit:** stop non-terminating programs after a certain number of steps. Theoretically useful, but it changes the behavior of non-terminating programs, so it was not added.
-- **Helper names or constants:** for example, giving names to cell positions or writing ready-made values. Anything like this adds new concepts to the frozen language, so it belongs in another language or a separate project.
-- **Richer error messages:** suggest the error location in the original source code with a short excerpt. Runtime tools can be improved without changing the language itself.
+- **تعليقات حقيقية:** مثلًا علامة خاصة تبدأ تعليقًا يستمر إلى نهاية السطر، حتى لا تُنفَّذ رموز الأوامر المكتوبة داخل الملاحظات. سيحتاج هذا إلى قاعدة جديدة، لذلك لم يُضف.
+- **سياسة بديلة لنهاية الدخل:** السماح باختيار القيمة التي تخزّنها `,` عند نهاية الدخل بدلًا من 0 الثابتة. سيغيّر ذلك معنى البرامج الحالية، لذا بقي 0 هو القاعدة الوحيدة.
+- **شريط قابل للضبط:** خيار لتغيير عدد الخلايا أو جعل الخروج من الطرفين يلتف إلى الطرف الآخر. حاليًا العدد 30,000 ثابت والخروج خطأ تشغيل.
+- **وضع تتبّع تعليمي:** إظهار الشريط والمؤشر وموضع التنفيذ بعد كل خطوة لمساعدة المبتدئين. يمكن أن يكون أداة منفصلة، لكنه ليس أمرًا في اللغة.
+- **حد أقصى للخطوات:** إيقاف البرامج التي لا تنتهي بعد عدد معيّن من الخطوات. مفيد نظريًا، لكنه يغيّر سلوك البرامج غير المنتهية، لذلك لم يُضف.
+- **أسماء أو ثوابت مساعدة:** مثل إعطاء أسماء لمواضع الخلايا أو كتابة قيم جاهزة. أي شيء من هذا النوع يضيف مفاهيم جديدة إلى اللغة المجمّدة، لذلك مكانه لغة أخرى أو مشروع منفصل.
+- **رسائل خطأ أغنى:** اقتراح موضع الخطأ في الكود المصدري الأصلي مع مقتطف قصير. يمكن تحسين أدوات التشغيل دون تغيير اللغة نفسها.
