@@ -30,7 +30,11 @@ int main(int argc, char **argv)
         return BTWA_EXIT_USAGE;
     }
 
-    status = program_load(argv[1], &program);
+    status = program_load(argv[1], 0, &program);
+    if (status == PROGRAM_READ_FAILED) {
+        errors_file(argv[1]);
+        return BTWA_EXIT_USAGE;
+    }
     if (status != BTWA_EXIT_OK) {
         return status;
     }

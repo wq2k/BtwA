@@ -1,4 +1,4 @@
-# Run every tests\cases\*.btwa on Windows and compare stdout, stderr, and exit code.
+# Run every tests\cases\*.bw8 on Windows and compare stdout, stderr, and exit code.
 # Optional sidecars: <name>.in, <name>.exit (default 0), <name>.stderr.
 $ErrorActionPreference = 'Stop'
 
@@ -99,7 +99,7 @@ $passed = 0
 $failed = 0
 $total = 0
 
-$files = Get-ChildItem -LiteralPath $cases -Filter '*.btwa' | Sort-Object Name
+$files = Get-ChildItem -LiteralPath $cases -Filter '*.bw8' | Sort-Object Name
 foreach ($file in $files) {
     $total++
     $name = $file.BaseName
@@ -167,8 +167,8 @@ function Check-ExitOne {
 }
 
 Check-ExitOne 'usage_no_arguments' @()
-Check-ExitOne 'usage_extra_arguments' @('tests/cases/hello_world.btwa', 'extra')
-Check-ExitOne 'unreadable_file' @('tests/cases/no_such_file.btwa')
+Check-ExitOne 'usage_extra_arguments' @('tests/cases/hello_world.bw8', 'extra')
+Check-ExitOne 'unreadable_file' @('tests/cases/no_such_file.bw8')
 
 Write-Output ("{0} passed, {1} failed, {2} total" -f $passed, $failed, $total)
 if ($failed -ne 0) { exit 1 }

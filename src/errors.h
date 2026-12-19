@@ -8,10 +8,17 @@ enum {
     BTWA_EXIT_RUNTIME = 3
 };
 
+/*
+ * "file" is NULL for the main program and the path of the imported file
+ * when the problem is inside a file loaded with the \ command.
+ */
 void errors_usage(const char *program_name);
 void errors_file(const char *path);
 void errors_memory(void);
-void errors_bracket(int line, int column, const char *message);
-void errors_runtime(int line, int column, const char *message);
+void errors_bracket(const char *file, int line, int column,
+                    const char *message);
+void errors_runtime(const char *file, int line, int column,
+                    const char *message);
+void errors_import(const char *file, int line, int column, const char *name);
 
 #endif

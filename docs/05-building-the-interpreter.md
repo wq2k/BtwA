@@ -48,7 +48,7 @@ build.bat clean
 بعد البناء:
 
 ```bat
-.\btwa.exe examples\btwa\hello_world.btwa
+.\btwa.exe examples\btwa\hello_world.bw8
 ```
 
 يمكن أيضًا استخدام GNU make على Windows عبر MSYS2 أو MinGW؛ عندها يبني `Makefile` الملف `btwa.exe`، ويشغّل `make test` سكربت `tests/run_tests.ps1` تلقائيًا.
@@ -109,7 +109,7 @@ build.bat clean
 - على Linux وmacOS وMSYS2/Git Bash: `make test` أو `./tests/run_tests.sh`، ويستخدم `tests/run_tests.sh`.
 - على Windows: `build.bat test`، ويستخدم `tests/run_tests.ps1` عبر PowerShell.
 
-كلا السكربتين يبحث عن كل ملف `.btwa` في `tests/cases/`، وينفّذ المفسّر عليه، ثم:
+كلا السكربتين يبحث عن كل ملف `.bw8` في `tests/cases/`، وينفّذ المفسّر عليه، ثم:
 
 - يقارن المخرج القياسي (stdout) بالملف `<الاسم>.expected` مقارنة ثنائية دقيقة.
 - يقارن رمز الخروج برمز الخروج المتوقع، وهو `0` افتراضيًا أو القيمة الموجودة في `<الاسم>.exit` إن وُجد.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run every tests/cases/*.btwa and compare stdout with <name>.expected.
+# Run every tests/cases/*.bw8 and compare stdout with <name>.expected.
 # Optional sidecars: <name>.in (stdin), <name>.exit (default 0), <name>.stderr.
 set -u
 
@@ -25,12 +25,12 @@ passed=0
 failed=0
 total=0
 
-for source in "$cases"/*.btwa; do
+for source in "$cases"/*.bw8; do
     [ -f "$source" ] || continue
     total=$((total + 1))
 
     name=${source##*/}
-    name=${name%.btwa}
+    name=${name%.bw8}
     expected="$cases/$name.expected"
     expected_exit=0
     input=/dev/null
@@ -104,8 +104,8 @@ check_exit_one() {
 }
 
 check_exit_one "usage_no_arguments" "$interpreter"
-check_exit_one "usage_extra_arguments" "$interpreter" "$cases/hello_world.btwa" extra
-check_exit_one "unreadable_file" "$interpreter" "$cases/no_such_file.btwa"
+check_exit_one "usage_extra_arguments" "$interpreter" "$cases/hello_world.bw8" extra
+check_exit_one "unreadable_file" "$interpreter" "$cases/no_such_file.bw8"
 
 echo "$passed passed, $failed failed, $total total"
 [ "$failed" -eq 0 ]

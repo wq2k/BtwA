@@ -1,6 +1,6 @@
 # أمثلة: Python مقابل btwA
 
-كل مثال موجود في ملفين: نسخة btwA في مجلد `examples/btwa/` ونسخة Python في مجلد `examples/python/`. ملفات `.btwa` تحتوي كودًا فقط، بلا تعليقات؛ لأن أي رمز أمر داخل تعليق سيُنفَّذ. الشرح كله هنا.
+كل مثال موجود في ملفين: نسخة btwA في مجلد `examples/btwa/` ونسخة Python في مجلد `examples/python/`. ملفات `.bw8` تحتوي كودًا فقط، بلا تعليقات؛ لأن أي رمز أمر داخل تعليق سيُنفَّذ. الشرح كله هنا.
 
 > تذكير: `.` يطبع القيمة كما هي ولا يضيف سطرًا جديدًا. لذلك بعض مخرجات btwA لا تنتهي بسطر جديد، بينما `print` في Python تضيفه. نوضّح ذلك في كل مثال.
 
@@ -12,7 +12,7 @@
 print("Hello World!")
 ```
 
-**btwA:** [hello_world.btwa](../examples/btwa/hello_world.btwa)
+**btwA:** [hello_world.bw8](../examples/btwa/hello_world.bw8)
 
 ```text
 ++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.
@@ -34,7 +34,7 @@ Hello World!
 print("A")
 ```
 
-**btwA:** [print_one_character.btwa](../examples/btwa/print_one_character.btwa)
+**btwA:** [print_one_character.bw8](../examples/btwa/print_one_character.bw8)
 
 ```text
 ++++++++[>++++++++<-]>+.
@@ -57,7 +57,7 @@ b = 3
 print(a + b)
 ```
 
-**btwA:** [add_two_and_three.btwa](../examples/btwa/add_two_and_three.btwa)
+**btwA:** [add_two_and_three.bw8](../examples/btwa/add_two_and_three.bw8)
 
 ```text
 ++>+++<[->+<]>>++++++[<++++++++>-]<.
@@ -88,7 +88,7 @@ for i in range(5):
     print(i, end="")
 ```
 
-**btwA:** [counter.btwa](../examples/btwa/counter.btwa)
+**btwA:** [counter.bw8](../examples/btwa/counter.bw8)
 
 ```text
 ++++++[>++++++++<-]>>+++++[<.+>-]
@@ -115,7 +115,7 @@ import sys
 sys.stdout.write(sys.stdin.read())
 ```
 
-**btwA:** [echo.btwa](../examples/btwa/echo.btwa)
+**btwA:** [echo.bw8](../examples/btwa/echo.bw8)
 
 ```text
 ,[.,]
@@ -148,9 +148,9 @@ line 2
 من المجلد الرئيسي للمشروع:
 
 ```sh
-./btwa examples/btwa/hello_world.btwa
-./btwa examples/btwa/add_two_and_three.btwa
-echo "Hello, btwA!" | ./btwa examples/btwa/echo.btwa
+./btwa examples/btwa/hello_world.bw8
+./btwa examples/btwa/add_two_and_three.bw8
+echo "Hello, btwA!" | ./btwa examples/btwa/echo.bw8
 ```
 
 على Windows يكون الملف التنفيذي `btwa.exe`، وتُكتب الأوامر المقابلة بصيغة تناسب بيئتك.
