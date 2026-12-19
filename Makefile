@@ -1,32 +1,33 @@
-CC ?= cc
-CFLAGS = -std=c99 -Wall -Wextra -Os
-HDR = src/errors.h src/program.h src/vm.h
-SRC = src/main.c src/program.c src/vm.c src/errors.c
-OBJ = $(SRC:.c=.o)
+# btwa interpreter: Linux, macOS, and MSYS2/MinGW (GNU make).
+CC      ?= cc
+CFLAGS  ?= -std=c99 -Wall -Wextra -Os
+STRIP   ?= strip
 
 ifeq ($(OS),Windows_NT)
-TARGET = btwa.exe
-TEST_CMD = powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1
+EXE := .exe
+TEST := powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1
 else
-TARGET = btwa
-TEST_CMD = ./tests/run_tests.sh
+EXE :=
+TEST := sh tests/run_tests.sh
 endif
+
+TARGET := btwa$(EXE)
+SRC    := $(wildcard src/*.c)
+OBJ    := $(SRC:.c=.o)
+
+.PHONY: all test clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $(OBJ)
-	strip $(TARGET)
+	-$(STRIP) $@
 
-$(OBJ): $(HDR)
-
-src/%.o: src/%.c
+src/%.o: src/%.c $(wildcard src/*.h)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 test: $(TARGET)
-	$(TEST_CMD)
+	$(TEST)
 
 clean:
 	rm -f btwa btwa.exe $(OBJ)
-
-.PHONY: all test clean
