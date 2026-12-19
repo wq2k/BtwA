@@ -9,7 +9,7 @@ separate symbol-only extension. Complete documentation for BFX is in
 
 ---
 
-## بالعامية المصرية
+## المصرية
 
 ### إيه هو BtwA؟
 
